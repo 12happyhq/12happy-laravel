@@ -17,5 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with: { php-version: '${{ matrix.php }}', coverage: none }
+      # Laravel 11 gets no more security fixes, so Composer refuses to install it. Allowed here only, to test that the package still works on it.
+      - if: matrix.testbench == '^9.0'
+        run: composer config audit.block-insecure false
       - run: composer require --dev "orchestra/testbench:${{ matrix.testbench }}" --no-interaction -W
       - run: vendor/bin/phpunit
