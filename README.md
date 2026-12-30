@@ -57,6 +57,7 @@ From then on `php artisan down` pauses every monitor on your site's host, and `p
 - The host must match exactly: `www.example.com` and `example.com` are two hosts.
 - Run `down` and `up` on the same server. With several servers, set the key on one of them: the list of paused monitors is a file in `storage/framework`.
 - While a monitor is paused nothing is checked. If you never run `up`, it stays paused.
+- [Visual monitors](https://www.12hpy.com/visual-monitoring) on that host are paused and resumed too. They are on 12happy's Pro and Agency plans: a visual monitor takes screenshots of a page on a schedule, compares them with a reference screenshot, and alerts you when the page is blank or changed more than the limit you set. Create one in the 12happy console; `12happy:watch` adds an uptime monitor.
 
 ## Add the site
 
@@ -81,4 +82,4 @@ Nothing on a web request, and nothing in the background. Only the commands above
 
 ## About
 
-Made by [12happy](https://www.12hpy.com/?utm_source=packagist&utm_medium=readme&utm_campaign=world-stores), uptime monitoring and status pages. The free plan has 50 monitors, checked every 5 minutes. Questions: support@12hpy.com.
+Made by [12happy](https://www.12hpy.com/?utm_source=packagist&utm_medium=readme&utm_campaign=world-stores), uptime monitoring, visual monitoring and status pages. The free plan has 50 monitors, checked every 5 minutes; visual monitors are on Pro and Agency. Questions: support@12hpy.com.
